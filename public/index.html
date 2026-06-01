@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小伴学 AI Cloud</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="brand">
+          <div class="mark">伴</div>
+          <div>
+            <span>家庭学习助手</span>
+            <strong>小伴学 AI</strong>
+          </div>
+        </div>
+
+        <button class="rail-btn active" data-view="student">孩子学习</button>
+        <button class="rail-btn" data-view="camera">作业检查</button>
+        <button class="rail-btn" data-view="english">英语跟读</button>
+        <button class="rail-btn" data-view="parent">家长报告</button>
+
+        <div class="profile">
+          <span>当前学生</span>
+          <strong>安安 · 三年级</strong>
+          <p>今日学习 42 分钟</p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="view active" id="student-view">
+          <header class="topbar">
+            <div>
+              <span class="kicker">云端真实 AI</span>
+              <h1>你问，我调用真实 AI 回答</h1>
+            </div>
+            <button class="ghost" id="test-voice">试听真人女声</button>
+          </header>
+
+          <section class="chat-card">
+            <div class="chat" id="chat">
+              <article class="bubble ai">
+                <span>AI</span>
+                <p>你好呀，我是小伴学。你可以直接问我数学、语文、英语、作业和生活常识问题。</p>
+              </article>
+            </div>
+
+            <div class="composer">
+              <input id="question" placeholder="输入问题，或点右边语音按钮" />
+              <button id="send">发送</button>
+              <button id="talk" aria-pressed="false"><i></i><span>点一下说话</span></button>
+            </div>
+
+            <div class="status-row">
+              <div class="meter"><b id="voice-meter"></b></div>
+              <p id="voice-status">语音关闭。点一下说话，绿灯亮起后开始问。</p>
+            </div>
+
+            <div class="voice-settings">
+              <label><input id="auto-speak" type="checkbox" checked /> AI 回答自动用真人女声朗读</label>
+              <label><input id="fast-answer" type="checkbox" checked /> 学习问题直接给答案</label>
+              <label><input id="keep-mic" type="checkbox" checked /> 本次打开期间保持麦克风授权</label>
+              <label><input id="knowledge-mode" type="checkbox" checked /> 云端失败时使用本地知识库</label>
+              <label class="voice-picker">声音
+                <select id="voice-select">
+                  <option value="">自动选择最自然女声</option>
+                </select>
+              </label>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="camera-view">
+          <header class="topbar">
+            <div>
+              <span class="kicker">AI 作业检查</span>
+              <h1>打开摄像头或上传图片，自动检查</h1>
+            </div>
+            <div class="toolbar">
+              <button class="ghost" id="open-camera">打开摄像头自动检查</button>
+              <label class="ghost file-button">
+                图片录入
+                <input id="homework-image" type="file" accept="image/*" />
+              </label>
+            </div>
+          </header>
+
+          <div class="split">
+            <div class="camera-box">
+              <video id="camera" autoplay playsinline muted></video>
+              <img id="homework-preview" alt="上传的作业图片" />
+              <canvas id="snapshot"></canvas>
+              <div id="camera-empty">摄像头画面会显示在这里</div>
+              <div class="scan-overlay" id="scan-overlay">
+                <span></span>
+                <strong>AI 正在检查作业</strong>
+              </div>
+            </div>
+            <div class="panel">
+              <span class="kicker">检查结果</span>
+              <h2 id="homework-title">等待作业</h2>
+              <p id="homework-result">打开摄像头后会自动检查画面中的作业；也可以上传作业照片，AI 会自动识别并给出建议。</p>
+              <div class="ai-check-ui" id="ai-check-ui">
+                <div><span>题目识别</span><b id="ocr-state">等待</b></div>
+                <div><span>答案判断</span><b id="answer-state">等待</b></div>
+                <div><span>书写工整</span><b id="writing-state">等待</b></div>
+              </div>
+              <button id="check-homework">重新检查</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="english-view">
+          <header class="topbar">
+            <div>
+              <span class="kicker">英语发音纠正</span>
+              <h1>听一遍，再跟读</h1>
+            </div>
+            <button class="ghost" id="next-word">换一个</button>
+          </header>
+
+          <div class="split">
+            <div class="word-card">
+              <span id="word-kind">单词</span>
+              <strong id="word">apple</strong>
+              <p id="sentence">I eat an apple after lunch.</p>
+            </div>
+            <div class="panel">
+              <button id="play-word">播放标准音</button>
+              <button id="practice-word">开始跟读</button>
+              <div class="score">
+                <span>发音评分</span>
+                <strong id="score">--</strong>
+              </div>
+              <p id="pronunciation">跟读后会提示音准、重音和要改进的地方。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="parent-view">
+          <header class="topbar">
+            <div>
+              <span class="kicker">家长报告</span>
+              <h1>今天学了什么，一眼看懂</h1>
+            </div>
+            <button class="ghost" id="refresh-report">刷新报告</button>
+          </header>
+
+          <div class="stats">
+            <div><span>学习时长</span><strong>42 分钟</strong></div>
+            <div><span>提问次数</span><strong id="ask-count">0 次</strong></div>
+            <div><span>作业检查</span><strong id="work-count">0 次</strong></div>
+            <div><span>英语跟读</span><strong id="read-count">0 次</strong></div>
+          </div>
+
+          <div class="report-grid">
+            <article>
+              <span class="kicker">最近问题</span>
+              <ul id="question-log"></ul>
+            </article>
+            <article>
+              <span class="kicker">薄弱点</span>
+              <p id="weakness">暂未发现明显薄弱点。孩子提问和检查作业后会自动更新。</p>
+            </article>
+            <article>
+              <span class="kicker">建议</span>
+              <p id="suggestion">今天先完成语音问答、拍照检查作业和 5 分钟英语跟读。</p>
+            </article>
+            <article>
+              <span class="kicker">家长设置</span>
+              <label><input type="checkbox" checked /> AI 回答后自动朗读</label>
+              <label><input type="checkbox" checked /> 保留学习记录</label>
+              <label><input type="checkbox" checked /> 学习问题直接回答</label>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
